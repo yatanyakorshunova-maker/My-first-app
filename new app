@@ -1,0 +1,49 @@
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+
+class MyFirstApp(App):
+    def build(self):
+        # Контейнер для элементов
+        screen = BoxLayout(
+            orientation="vertical",
+            padding=30,
+            spacing=20
+        )
+
+        # Заголовок
+        self.title_label = Label(
+            text="Моё первое приложение",
+            font_size=30
+        )
+
+        # Информационный текст
+        self.info_label = Label(
+            text="Приложение создано на Python",
+            font_size=20
+        )
+
+        # Кнопка
+        start_button = Button(
+            text="Нажми на меня",
+            font_size=22,
+            size_hint=(1, 0.3)
+        )
+
+        # Привязываем нажатие к функции
+        start_button.bind(on_press=self.button_clicked)
+
+        # Добавляем всё на экран
+        screen.add_widget(self.title_label)
+        screen.add_widget(self.info_label)
+        screen.add_widget(start_button)
+
+        return screen
+
+    def button_clicked(self, button):
+        # Меняем текст при нажатии
+        self.info_label.text = "Кнопка работает!"
+
+# Запуск приложения
+MyFirstApp().run()
